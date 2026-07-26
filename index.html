@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THZ Dashboard — TikTok Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ════════════════ SIDEBAR ════════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.77 1.52V6.75a4.85 4.85 0 0 1-1-.06z" fill="currentColor"/>
+        </svg>
+      </div>
+      <span>THZ Analytics</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>Visão Geral</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+        <span>Engajamento</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        <span>Histórico</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-profile">
+      <div class="profile-avatar">
+        <img id="profile-img"
+          src="https://ui-avatars.com/api/?name=THZ&background=fe2c55&color=fff&bold=true&size=80"
+          alt="THZ" />
+      </div>
+      <div class="profile-info">
+        <strong>@thz_oficial1</strong>
+        <span class="bio">Creator ✨</span>
+      </div>
+      <a href="https://www.tiktok.com/@thz_oficial1" target="_blank" class="tiktok-link" title="Ver no TikTok">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15,3 21,3 21,9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ════════════════ MAIN ════════════════ -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1>Visão Geral</h1>
+        <p>Buscando dados...</p>
+      </div>
+      <div class="topbar-right">
+        <div class="date-filter">
+          <button class="filter-btn active">7 dias</button>
+          <button class="filter-btn">30 dias</button>
+          <button class="filter-btn">90 dias</button>
+        </div>
+        <div class="last-update">
+          <span class="pulse-dot"></span>
+          Conectando...
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI GRID -->
+    <section class="kpi-grid">
+
+      <div class="kpi-card followers">
+        <div class="kpi-top">
+          <div class="kpi-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <span class="kpi-trend up">▲ crescendo</span>
+        </div>
+        <div class="kpi-value" id="val-followers" data-current="0">—</div>
+        <div class="kpi-label">Seguidores</div>
+        <div class="kpi-sub">Conta nova 🚀</div>
+      </div>
+
+      <div class="kpi-card likes">
+        <div class="kpi-top">
+          <div class="kpi-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <span class="kpi-trend up">▲ ao vivo</span>
+        </div>
+        <div class="kpi-value" id="val-likes" data-current="0">—</div>
+        <div class="kpi-label">Curtidas Totais</div>
+        <div class="kpi-sub">Todos os vídeos</div>
+      </div>
+
+      <div class="kpi-card videos">
+        <div class="kpi-top">
+          <div class="kpi-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23,7 16,12 23,17"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          </div>
+          <span class="kpi-trend neutral">— total</span>
+        </div>
+        <div class="kpi-value" id="val-videos" data-current="0">—</div>
+        <div class="kpi-label">Vídeos Postados</div>
+        <div class="kpi-sub">Novo vídeo? Aparece aqui! 🎬</div>
+      </div>
+
+      <div class="kpi-card engagement">
+        <div class="kpi-top">
+          <div class="kpi-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+          </div>
+          <span class="kpi-trend up">▲ alto</span>
+        </div>
+        <div class="kpi-value" id="val-eng">—</div>
+        <div class="kpi-label">Taxa de Engajamento</div>
+        <div class="kpi-sub">Calculado em tempo real</div>
+      </div>
+
+      <div class="kpi-card views">
+        <div class="kpi-top">
+          <div class="kpi-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <span class="kpi-trend up" id="views-trend">▲ ao vivo</span>
+        </div>
+        <div class="kpi-value" id="val-views" data-current="0">—</div>
+        <div class="kpi-label">Visualizações Totais</div>
+        <div class="kpi-sub">Soma de todos os vídeos</div>
+      </div>
+
+      <div class="kpi-card shares">
+        <div class="kpi-top">
+          <div class="kpi-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <span class="kpi-trend up">▲</span>
+        </div>
+        <div class="kpi-value" id="val-days" data-current="0">—</div>
+        <div class="kpi-label">Dias de Vida</div>
+        <div class="kpi-sub">Criado em 21/Jul/2026</div>
+      </div>
+
+    </section>
+
+    <!-- CHARTS ROW -->
+    <section class="charts-row">
+      <div class="chart-card large">
+        <div class="chart-header">
+          <div>
+            <h3>Crescimento de Seguidores</h3>
+            <p>Atualizado automaticamente a cada 30s</p>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-dot" style="background:#fe2c55"></span> Dados reais
+          </div>
+        </div>
+        <canvas id="followersChart" height="90"></canvas>
+      </div>
+
+      <div class="chart-card small">
+        <div class="chart-header">
+          <div>
+            <h3>Interações</h3>
+            <p>Distribuição por tipo</p>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <canvas id="donutChart" height="180"></canvas>
+        </div>
+        <div class="donut-legend">
+          <div class="donut-item"><span style="background:#fe2c55"></span>Curtidas <strong>78%</strong></div>
+          <div class="donut-item"><span style="background:#25f4ee"></span>Views <strong>17%</strong></div>
+          <div class="donut-item"><span style="background:#8b5cf6"></span>Comentários <strong>5%</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM ROW -->
+    <section class="bottom-row">
+
+      <!-- Card de crescimento + metas -->
+      <div class="table-card">
+        <div class="chart-header">
+          <div>
+            <h3>🎬 Vídeos & Metas</h3>
+            <p>Progresso da conta</p>
+          </div>
+          <a href="https://www.tiktok.com/@thz_oficial1" target="_blank" class="see-all">Ver perfil →</a>
+        </div>
+
+        <div class="video-table">
+          <div class="video-row header">
+            <span>Vídeo</span>
+            <span>Views</span>
+            <span>Curtidas</span>
+            <span>Engaj.</span>
+          </div>
+          <div class="video-row" id="video-row-1">
+            <div class="video-title">
+              <div class="video-thumb" style="background:linear-gradient(135deg,#fe2c55,#ff6b6b)">🎵</div>
+              <div><strong>1º Vídeo do THZ</strong><small>21/Jul/2026</small></div>
+            </div>
+            <span class="views-badge" id="video1-views">—</span>
+            <span class="likes-badge" id="video1-likes">—</span>
+            <span class="eng-badge high" id="video1-eng">—</span>
+          </div>
+        </div>
+
+        <!-- Seção de views totais por vídeo -->
+        <div class="views-summary" id="views-summary" style="display:none">
+          <div class="views-summary-header">
+            <span>👁️ Visualizações por vídeo</span>
+            <span class="views-total-label">Total: <strong id="total-views-label">—</strong></span>
+          </div>
+          <div id="views-per-video-list" class="views-per-video-list"></div>
+        </div>
+
+        <!-- Banner conta nova -->
+        <div class="new-account-banner">
+          <div class="new-account-icon">🚀</div>
+          <div>
+            <strong>Conta em crescimento!</strong>
+            <p>@thz_oficial1 é uma conta nova. Quando um novo vídeo for postado, o dashboard detecta e mostra aqui automaticamente!</p>
+          </div>
+        </div>
+
+        <!-- Milestones -->
+        <div class="milestone-row">
+          <div class="milestone">
+            <span class="m-num" id="m-followers">—</span>
+            <span class="m-label">Seguidores</span>
+            <div class="m-bar"><div class="m-fill" data-key="followers" style="width:0%;background:#fe2c55"></div></div>
+            <span class="m-goal">Meta: 100</span>
+          </div>
+          <div class="milestone">
+            <span class="m-num" id="m-likes">—</span>
+            <span class="m-label">Curtidas</span>
+            <div class="m-bar"><div class="m-fill" data-key="likes" style="width:0%;background:#25f4ee"></div></div>
+            <span class="m-goal">Meta: 100</span>
+          </div>
+          <div class="milestone">
+            <span class="m-num" id="m-videos">—</span>
+            <span class="m-label">Vídeos</span>
+            <div class="m-bar"><div class="m-fill" data-key="videos" style="width:0%;background:#8b5cf6"></div></div>
+            <span class="m-goal">Meta: 10</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfico de barras -->
+      <div class="chart-card medium">
+        <div class="chart-header">
+          <div>
+            <h3>📈 Seguidores por Dia</h3>
+            <p>Desde a criação da conta</p>
+          </div>
+        </div>
+        <canvas id="barChart" height="160"></canvas>
+        <div class="weekly-summary">
+          <div class="ws-item"><span>Início</span><strong>21/Jul</strong></div>
+          <div class="ws-item"><span>Hoje</span><strong id="ws-today">—</strong></div>
+          <div class="ws-item"><span>Engaj.</span><strong id="ws-eng">—</strong></div>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="dashboard-footer">
+      <p>
+        Dados ao vivo via API própria · <strong>@thz_oficial1</strong> ·
+        <a href="https://socialblade.com/tiktok/user/thz_oficial1" target="_blank">Social Blade ↗</a> ·
+        <a href="https://www.tiktok.com/@thz_oficial1" target="_blank">TikTok ↗</a>
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- Loading overlay — some quando API responde -->
+  <div id="loading-overlay">
+    <div class="loading-box">
+      <div class="loading-logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.77 1.52V6.75a4.85 4.85 0 0 1-1-.06z" fill="url(#lg)"/>
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fe2c55"/><stop offset="1" stop-color="#25f4ee"/></linearGradient></defs>
+        </svg>
+      </div>
+      <h2>THZ Analytics</h2>
+      <div class="loading-spinner"></div>
+      <p id="loading-msg">Conectando ao servidor...</p>
+      <small>Aguarde, Chrome headless está buscando os dados do TikTok</small>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Dependências
+node_modules/
+
+# Dados locais
+.last_data.json
+.env
+.env.local
+.env*.local
+
+# Vercel
+.vercel
+
+# Arquivos só para uso local (não vão pro Vercel)
+Iniciar Dashboard.bat
+server.js
+
+# Editor
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
